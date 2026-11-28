@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>PassworDING</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/zxcvbn.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Passwor<span>DING</span></h1>
+      <p>パスワードを作って、安全強度を測ろう。</p>
+    </header>
+
+    <section class="console" aria-label="パスワード測定">
+      <div class="display" id="display" data-level="idle">
+        <div class="orb" aria-hidden="true"></div>
+        <p class="label">安全強度スコア</p>
+        <p id="power" class="power">—</p>
+        <div class="meter" id="meter" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div role="status" aria-atomic="true">
+          <p id="reaction">測定待機中</p>
+          <p id="strength">安全強度の判定 —</p>
+          <p id="hint" hidden></p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label for="password">ゲーム用パスワード</label>
+        <div class="field">
+          <input id="password" type="password" autocomplete="off"
+                 autocapitalize="off" spellcheck="false" aria-describedby="privacy">
+          <button type="button" id="visibility" aria-controls="password"
+                  aria-label="パスワードを表示" aria-pressed="false">
+            <span class="eye" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button type="button" id="scan">測定する</button>
+        <p id="privacy">ゲーム用に考えた文字列を使ってください。入力は端末内で処理し、送信・保存しません。</p>
+      </div>
+
+      <section class="sharing" id="sharing" aria-labelledby="share-heading" hidden>
+        <h2 id="share-heading">測定結果をシェア</h2>
+        <div class="share-actions">
+          <a id="share-x" target="_blank" rel="noopener noreferrer">X</a>
+          <a id="share-threads" target="_blank" rel="noopener noreferrer">Threads</a>
+          <a id="share-bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <button type="button" id="share-native" hidden><span>端末で<wbr>共有</span></button>
+          <button type="button" id="share-copy"><span>投稿文を<wbr>コピー</span></button>
+        </div>
+        <textarea id="share-text" rows="3" readonly aria-label="投稿文" hidden></textarea>
+        <p id="share-status" role="status" hidden></p>
+      </section>
+    </section>
+    <footer class="credits">
+      <a href="./Readme.txt"
+         target="_blank" rel="noopener">スコアの仕組み・出典</a>
+    </footer>
+  </main>
+</body>
+</html>
