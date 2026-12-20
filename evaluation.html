@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>詳細評価 | PassworDING</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./detail.css">
+<script defer src="./display-settings.js"></script>
+<script defer src="./vendor/detail-core.js"></script>
+<script defer src="./evaluation.bundle.js"></script>
+</head>
+<body><main>
+<header><h1>Passwor<span>DING</span></h1><p>パスワード詳細評価</p></header>
+<section class="console controls" id="entry">
+<label for="password">検証用パスワード</label>
+<div class="field"><input type="password" autocomplete="off" autocapitalize="off" spellcheck="false" id="password" aria-describedby="privacy">
+<button id="visibility" aria-pressed="false" aria-label="パスワードを表示" aria-controls="password"><span class="eye" aria-hidden="true"></span></button></div>
+<p id="privacy">実際に使っているパスワードは入力しないでください。入力は端末内で処理し、送信・保存しません。</p>
+<p id="length">0 / 64 文字</p>
+<button id="scan">評価する</button>
+<p id="error" role="alert"></p>
+</section>
+<section id="working" class="console analysis" role="status" hidden>
+  <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor">
+    <circle cx="80" cy="80" r="73" stroke-dasharray="1 6" opacity=".6"/>
+    <circle class="scan-ring" cx="80" cy="80" r="65" stroke-width="3" stroke-linecap="round" stroke-dasharray="102 306"/>
+    <path d="M80 26 131 63 112 124 48 124 29 63Z" stroke-width="1.5"/>
+    <path d="M80 26V80L131 63M112 124 80 80 48 124M80 80 29 63" opacity=".4"/>
+    <path class="scan-shape" d="M80 43 115 69 102 110 58 110 45 69Z" fill="currentColor" fill-opacity=".22" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="80" cy="80" r="5" fill="currentColor"/>
+  </svg>
+  パスワードを解析中…
+</section>
+<section id="result" hidden tabindex="-1">
+<div class="split console report">
+<h2 id="title">評価結果</h2>
+<div class="overview">
+<span>総合スコア</span>
+<strong id="total"></strong>
+<p id="summary"></p>
+<div id="warning"></div>
+</div>
+<div><div id="radar"></div><small class="axis-help">軸名や点数をクリック・タップすると、該当する評価の内訳に移動します。<span>カーソルを合わせると簡易評価を確認できます。</span></small></div>
+</div>
+<h3>評価の内訳</h3>
+<div id="review"></div>
+<div id="breakdown"></div>
+<div id="correction"></div>
+<h3>評価結果をシェア</h3>
+<div class="share-actions"><a target="_blank" rel="noopener noreferrer">X</a><a target="_blank" rel="noopener noreferrer">Threads</a><a target="_blank" rel="noopener noreferrer">Bluesky</a><button id="native" hidden>端末共有</button><button id="copy">投稿文コピー</button></div>
+<textarea id="post" readonly hidden aria-label="投稿文"></textarea><p id="status" role="status"></p>
+<button id="again">もう一度評価する</button>
+</section>
+<footer class="credits"><a href="./index.html">← 強度測定に戻る</a>　<a href="./Readme.txt" target="_blank" rel="noopener">評価の注意事項・出典・利用条件</a></footer>
+</main></body></html>

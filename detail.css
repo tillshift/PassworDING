@@ -1,0 +1,128 @@
+main:has(#result:not([hidden])) { width:min(100% - 2rem,56rem) }
+#length { text-align:right; margin:.3rem 0; font-size:.85rem }
+#error,#status { color:#ffc390 }
+#error:empty { display:none }
+#working { text-align:center; padding:4rem 0 }
+.analysis { color:#55efd2; border-color:#5a8874; font-weight:700; letter-spacing:.06em }
+.analysis svg { display:block; margin:0 auto 1.3rem; width:9rem; filter:drop-shadow(0 0 8px currentColor) }
+.scan-ring { transform-origin:center; animation:forge 2s linear infinite }
+@media (prefers-reduced-motion:no-preference) {
+  .scan-shape { animation:scan-shape 3.2s linear infinite }
+}
+/* Each vertex travels along its own radar axis. The wave is decorative. */
+@keyframes scan-shape {
+  0%,100% { d:path("M80 47 126 65 97 103 68 96 43 68Z"); animation-timing-function:ease-in }
+  17% { d:path("M80 32 119 67 92 96 61 106 55 72Z") }
+  22% { d:path("M80 30 103 73 96 102 52 119 62 74Z") }
+  27% { d:path("M80 44 96 75 105 114 51 120 54 72Z"); animation-timing-function:ease-out }
+  39% { d:path("M80 60 105 72 109 120 60 108 38 66Z"); animation-timing-function:ease-in }
+  54% { d:path("M80 62 121 67 103 112 69 95 32 64Z") }
+  59% { d:path("M80 48 128 64 92 97 67 98 42 68Z") }
+  64% { d:path("M80 34 113 69 90 94 55 114 58 73Z"); animation-timing-function:ease-out }
+  78% { d:path("M80 43 100 74 102 110 51 120 62 74Z"); animation-timing-function:ease-in-out }
+  91% { d:path("M80 59 111 70 108 119 60 108 49 70Z"); animation-timing-function:ease-out }
+}
+@media(prefers-reduced-motion:reduce){.scan-ring { animation:none } }
+.rune { width:6rem; margin:0 auto 2rem; line-height:6rem; font-size:4rem;
+ color:#55efd2; border:2px dashed; border-radius:50%; box-shadow:0 0 32px #55efd244;
+ animation:forge 2.4s linear infinite }
+@keyframes forge { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce){.rune {animation:none}}
+#title { text-align:center; color:#83ffe4 }
+.split { display:grid; grid-template-columns:1fr 1fr; align-items:center; text-align:center; gap:1rem; padding:1rem }
+.split svg { width:100%; max-width:340px; display:block; margin:auto }
+#result { outline:none; line-height:1.7; overflow-wrap:anywhere }
+#warning,article { padding:1rem; border-radius:1rem; background:#10271f; text-align:left }
+#warning { color:#ffd498 }
+article { margin:.8rem 0; border:1px solid #325345 }
+article h4 { margin:0; color:#82f4d9 }
+#breakdown h4 { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap }
+#breakdown h4 span { display:inline-flex; align-items:center; gap:.55rem }
+#breakdown h4 small { margin-left:auto; font-size:.93rem; white-space:nowrap }
+#breakdown h4 svg,#review strong svg { flex:none; width:2.15rem; height:2.15rem; padding:.31rem; background:#55efd216; border:1px solid #55efd23d; border-radius:.6rem }
+.axis-info svg,.touch-items svg { width:1rem; height:1rem; flex:none; margin:0 }
+.axis-info li span,.touch-items li span { display:flex; align-items:center; gap:.28rem }
+article p { margin:.5rem 0; font-size:.93rem }
+summary { cursor:pointer; color:#a5bdb0 }
+#again,#post { width:100%; margin-top:1rem }
+#again { background:#55efd2; color:#042018; font-weight:bold }
+#post { min-height:8rem }
+@media(max-width:680px){.split { grid-template-columns:1fr } .share-actions { gap:.25rem } }
+
+.overview { text-align:left; padding:.5rem }
+#total { display:block; font-size:clamp(2.6rem,7vw,4rem); line-height:1.2; color:#55efd2; font-variant-numeric:tabular-nums }
+.overview #summary { color:#d0e5db; font-size:.9rem }
+.overview #warning { border-left:3px solid currentColor; border-radius:.4rem }
+@media(max-width:680px){.overview {padding:0} .overview #summary {margin:.5rem 0} }
+
+#review,.math { padding:1rem; border-radius:1rem; background:#143124 }
+#review strong { display:flex; gap:.55rem; align-items:center; color:#83ffe4 }
+@media(max-width:480px){#review strong { align-items:flex-start }}
+#result ul { padding-inline-start:1.25rem; margin:.5rem 0 0; font-size:.93rem }
+#result li::marker { color:#55efd2 }
+.math details { padding:.65rem 0; border-top:1px solid #325345 }
+.math table { width:100%; font-size:.85rem; text-align:left; border-collapse:collapse }
+.math th,.math td { padding:.35rem; border-bottom:1px solid #325345 }
+.math p { font-size:.9rem }
+.exposure-stats { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:.8rem 0 .4rem }
+.exposure-stats div { background:#081b14; padding:.7rem .85rem; border-radius:.65rem }
+.exposure-stats dt,.exposure-card .data-note { color:#b8d6c9; font-size:.82rem }
+.exposure-stats dd { margin:0; font-size:clamp(1.15rem,3vw,1.55rem); color:#83ffe4; font-weight:700; font-variant-numeric:tabular-nums }
+.exposure-stats small { font-size:.85rem }
+.exposure-card details { border-top:1px solid #325345; margin-top:.9rem; padding-top:.65rem }
+@media(max-width:420px){.exposure-stats { grid-template-columns:1fr } }
+.report #title { grid-column:1/-1; margin:0; padding:.3rem 0 .85rem; border-bottom:1px solid #325345; font-size:clamp(1.05rem,3vw,1.35rem); text-wrap:balance }
+[data-exposure="match"] .report { --signal:#ff9995; --panel:#301c20; --line:#865054; --muted:#ebc7c6; --tint:#471f24; --edge:#ff6060 }
+[data-exposure="similar"] .report { --signal:#ffe378; --panel:#2c2918; --line:#817343; --muted:#e6ddbc; --tint:#403617; --edge:#f5cf51 }
+[data-exposure="unknown"] .report { --signal:#c0d1d9; --panel:#19262e; --line:#526e7e; --muted:#c8d5dd; --tint:#233640; --edge:#91aab6 }
+[data-exposure]:not([data-exposure="clear"]) .report {
+  background:var(--panel);
+  border-color:var(--line);
+  & #title, & #total, & .axis-info strong, & .axis-info li::marker { color:var(--signal) }
+  & #title { border-color:var(--line) }
+  & #summary, & .axis-help { color:var(--muted) }
+  & #warning { color:var(--signal); background:var(--tint); border-left-color:var(--edge) }
+  & #radar polygon[fill="none"] { stroke:var(--line) }
+  & #radar polygon:not([fill="none"]), & .axis:is(:hover,:focus-visible,[aria-expanded="true"]) rect {
+    stroke:var(--signal); fill:var(--signal); fill-opacity:.22;
+  }
+  & .axis-info { background:var(--panel); border-color:var(--line); color:var(--muted) }
+}
+.axis-help { color:#b8d6c9; display:block; font-size:.76rem; line-height:1.55 }
+.report #radar { position:relative; container-type:inline-size }
+.axis { cursor:pointer; outline:none }
+#breakdown article:focus { scroll-margin-top:1rem; outline:2px solid #55efd2; outline-offset:2px }
+.axis-help span { display:block }
+.touch-items { display:none }
+@media (any-pointer:coarse) {
+  .touch-items { display:block }
+  .touch-items li { display:flex; justify-content:space-between; gap:.5rem }
+  .touch-items b { white-space:nowrap; color:#83ffe4 }
+}
+@media (hover:none) { .axis-help span { display:none } }
+.axis:hover rect,.axis:focus-visible rect,.axis[aria-expanded="true"] rect { fill:#55efd222; stroke:#55efd2 }
+.axis-info { position:absolute; z-index:1; width:100%; left:0; padding:.7rem; border:1px solid #5a8874; border-radius:.8rem; background:#081b14; color:#e9fff6; font-size:.82rem; line-height:1.5; text-align:left; box-shadow:0 .5rem 1rem #0005; pointer-events:none }
+.axis-info strong { color:#83ffe4 }
+.axis-info small { display:inline-block; margin-left:.45rem; font-size:.72rem }
+#result .axis-info ul { display:grid; grid-template-columns:1fr 1fr; gap:.35rem .85rem; padding:0; font-size:inherit }
+.axis-info li { display:flex; align-items:center; justify-content:space-between; gap:.25rem; border-top:1px solid #ffffff1f; padding-top:.2rem }
+.axis-info b { flex:none; white-space:nowrap; font-size:.74rem; color:var(--signal,#83ffe4) }
+@container (max-width:24rem) {
+  .axis-info { padding:.5rem; font-size:.78rem }
+  #result .axis-info ul { grid-template-columns:1fr; gap:0; margin-top:.25rem }
+  .axis-info li { padding:.1rem 0 }
+}
+#axis-0 { top:18% }
+#axis-1,#axis-4 { top:49% }
+#axis-2,#axis-3 { bottom:21% }
+@container (max-width:24rem) {
+  #axis-1,#axis-4 { top:auto; bottom:65% }
+  .axis-info small { display:block; margin-left:0 }
+}
+@media (min-width:681px) {
+  @container (max-width:24rem) {
+    #axis-1,#axis-4 { top:46%; bottom:auto }
+    .axis-info li { padding:0 }
+    .axis-info small { display:inline-block; margin-left:.4rem }
+  }
+}
